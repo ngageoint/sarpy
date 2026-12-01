@@ -178,7 +178,9 @@ def num(latlon_input):
 
     # Vector format degrees/minutes/seconds
     if isinstance(latlon_input, (numpy.ndarray, list, tuple)) and len(latlon_input) == 3:
-        return float(latlon_input[0]) + float(latlon_input[1])/60. + float(latlon_input[2])/3600.
+        deg, minutes, seconds = (float(x) for x in latlon_input)
+        sign = -1.0 if any(numpy.signbit(x) for x in (deg, minutes, seconds)) else 1.0
+        return sign * (abs(deg) + abs(minutes)/60. + abs(seconds)/3600.)
 
     if not isinstance(latlon_input, str):
         raise ValueError('Expected a (degree, minutes, seconds) tuple of string. '

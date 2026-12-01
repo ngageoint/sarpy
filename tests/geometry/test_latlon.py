@@ -87,3 +87,16 @@ def test_num():
 
     with pytest.raises(ValueError):
         ll_dec = latlon.num(33.92527777777778)
+
+
+def test_num_negative_dms_sequence():
+    expected = -33.92527777777778
+    assert latlon.num((-33, 55, 31)) == pytest.approx(expected, abs=1e-10)
+    assert latlon.num([-33.0, 55.0, 31.0]) == pytest.approx(expected, abs=1e-10)
+    assert latlon.num(np.array([-33.0, 55.0, 31.0])) == pytest.approx(expected, abs=1e-10)
+    assert latlon.num((-33, -55, -31)) == pytest.approx(expected, abs=1e-10)
+    assert latlon.num(latlon.dms(expected)) == pytest.approx(expected, abs=1e-10)
+    assert latlon.num((0, 30, 0)) == pytest.approx(0.5, abs=1e-10)
+    assert latlon.num((0, -30, 0)) == pytest.approx(-0.5, abs=1e-10)
+    assert latlon.num((-0.0, 30, 0)) == pytest.approx(-0.5, abs=1e-10)
+    assert latlon.string(latlon.dms(expected), 'lat') == '33°55\'31"S'
