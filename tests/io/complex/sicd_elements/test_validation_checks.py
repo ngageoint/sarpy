@@ -70,6 +70,17 @@ class TestPfaCheckStdeskew(unittest.TestCase):
         grid = DummyGrid(timecoa_poly=timecoa_poly)
         self.assertFalse(_pfa_check_stdeskew(pfa, grid))
 
+    def test_timecoa_poly_negative_higher_order_terms(self):
+        # a clearly non-constant polynomial must not be flagged as constant,
+        # even when its higher order coefficients are negative
+        stdeskew = DummySTDeskew(applied=True)
+        pfa = DummyPFA(stdeskew=stdeskew)
+        arr = np.zeros((2, 2))
+        arr[0, 0] = 1.0
+        arr[1, 0] = -0.5
+        grid = DummyGrid(timecoa_poly=DummyPoly(arr))
+        self.assertTrue(_pfa_check_stdeskew(pfa, grid))
+
     def test_row_deltakcoa_and_stdsphasepoly_agree(self):
         arr = np.array([[1.0, 2.0], [3.0, 4.0]])
         stdeskew = DummySTDeskew(applied=True, stds_phase_poly=DummyPoly(arr))
